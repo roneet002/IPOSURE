@@ -42,7 +42,7 @@ export default function PodcastSection({
 
   return (
     <div>
-      <SectionHeading
+      <SectionHeading secKey="sec.home.s6"
         eyebrow={t("sections.podcast.eyebrow")}
         title={t("sections.podcast.title")}
         subtitle={t("podcast.subtitle")}

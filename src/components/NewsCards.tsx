@@ -16,7 +16,7 @@ export default function NewsCards({ items }: { items: NewsItem[] }) {
 
   return (
     <div>
-      <SectionHeading
+      <SectionHeading secKey="sec.home.s5"
         eyebrow={t("sections.news.eyebrow")}
         title={t("sections.news.title")}
         subtitle={t("news.subtitle")}
@@ -51,8 +51,8 @@ export default function NewsCards({ items }: { items: NewsItem[] }) {
                 </div>
                 <div className="p-4 flex flex-col flex-1">
                   <p className="text-[11px] font-bold text-muted">{fmtDateTime(n.published_at, locale)}</p>
-                  <h3 className="font-extrabold text-[15px] text-[#111] mt-1.5 leading-snug">{n.title}</h3>
-                  <p className="text-[12px] text-muted mt-2 leading-relaxed">{n.excerpt}</p>
+                  <h3 className="font-extrabold text-[15px] text-[#111] mt-1.5 leading-snug break-words">{n.title}</h3>
+                  <p className="text-[12px] text-muted mt-2 leading-relaxed line-clamp-3 break-words">{n.excerpt}</p>
                   <Link
                     href={`/news/${n.slug}`}
                     className="text-[12px] font-extrabold text-accent hover:underline mt-auto pt-4"

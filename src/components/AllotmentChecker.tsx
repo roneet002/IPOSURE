@@ -76,7 +76,7 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
 
   return (
     <div>
-      <SectionHeading
+      <SectionHeading secKey="sec.home.s2"
         eyebrow={t("sections.allotment.eyebrow")}
         title={t("sections.allotment.title")}
         subtitle={t("allotment.subtitle")}

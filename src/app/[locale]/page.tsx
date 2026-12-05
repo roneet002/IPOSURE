@@ -82,7 +82,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="container-site grid lg:grid-cols-[1.05fr_0.95fr] gap-12 items-start">
           <div>
             <p className="text-[12px] font-extrabold tracking-[0.18em] text-brand">{heroEyebrow}</p>
-            <h1 className="font-extrabold tracking-tight leading-[1.04] mt-4 max-w-[480px] text-[clamp(2.4rem,4.6vw,3.9rem)] text-[#111]">
+            <h1 className="font-extrabold tracking-tight leading-[1.04] mt-4 max-w-[480px] text-[clamp(2.4rem,4.6vw,3.9rem)] text-[#111] break-words">
               {heroTitle}
               <span className="inline-block w-[0.2em] h-[0.2em] bg-accent ml-3 align-baseline" aria-hidden />
             </h1>
@@ -227,10 +227,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* ============ 10 — FAQ ============ */}
       <section className="border-t border-line py-14">
         <div className="container-site grid lg:grid-cols-[0.85fr_1.15fr] gap-8 items-start">
-          <div>
-            <p className="eyebrow text-brand">{t("sections.faq.eyebrow")}</p>
-            <h2 className="section-heading">{t("sections.faq.title")}</h2>
-            <p className="text-[13px] text-muted mt-3 max-w-md leading-relaxed">{t("faq.subtitle")}</p>
+          <div className="min-w-0">
+            <p className="eyebrow text-brand">{pickLocale(settings, "sec.home.s10.eyebrow", locale) || t("sections.faq.eyebrow")}</p>
+            <h2 className="section-heading break-words">{pickLocale(settings, "sec.home.s10.title", locale) || t("sections.faq.title")}</h2>
+            <p className="text-[13px] text-muted mt-3 max-w-md leading-relaxed break-words">{pickLocale(settings, "sec.home.s10.sub", locale) || t("faq.subtitle")}</p>
             <div className="mt-6 bg-panel rounded-xl p-5">
               <p className="font-extrabold text-[14px] text-[#111]">{t("faq.stillDoubt")}</p>
               <p className="text-[12px] text-muted mt-1.5 leading-relaxed">{t("faq.doubtHint")}</p>

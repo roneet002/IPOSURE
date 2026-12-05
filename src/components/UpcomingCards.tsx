@@ -15,7 +15,7 @@ export default function UpcomingCards({ ipos }: { ipos: Ipo[] }) {
 
   return (
     <div>
-      <SectionHeading
+      <SectionHeading secKey="sec.home.s7"
         eyebrow={t("sections.upcoming.eyebrow")}
         title={t("sections.upcoming.title")}
         right={
@@ -56,11 +56,11 @@ export default function UpcomingCards({ ipos }: { ipos: Ipo[] }) {
                 </div>
 
                 <Link href={`/ipo/${ipo.slug}`} className="mt-4">
-                  <h3 className="font-extrabold text-[20px] text-[#111] leading-snug hover:text-brand">
+                  <h3 className="font-extrabold text-[20px] text-[#111] leading-snug hover:text-brand break-words">
                     {ipo.name}
                   </h3>
                 </Link>
-                <p className="text-[13px] text-muted mt-2 leading-relaxed">{ipo.about}</p>
+                <p className="text-[13px] text-muted mt-2 leading-relaxed line-clamp-3 break-words">{ipo.about}</p>
 
                 <div className="border-t border-dashed border-line-dark mt-4 pt-3 flex items-center justify-between gap-3">
                   <span className="font-extrabold text-[13px] text-[#111] whitespace-nowrap">

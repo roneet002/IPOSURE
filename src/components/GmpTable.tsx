@@ -40,7 +40,7 @@ export default function GmpTable({ ipos, updatedLabel }: { ipos: Ipo[]; updatedL
 
   return (
     <div>
-      <SectionHeading
+      <SectionHeading secKey="sec.home.s9"
         eyebrow={t("sections.gmp.eyebrow")}
         title={t("sections.gmp.title")}
         subtitle={updatedLabel}
@@ -86,7 +86,7 @@ export default function GmpTable({ ipos, updatedLabel }: { ipos: Ipo[]; updatedL
                     className={`${idx % 2 ? "bg-soft/70" : "bg-white"} border-b border-line last:border-0`}
                   >
                     <td className="px-5 py-4">
-                      <Link href={`/ipo/${ipo.slug}`} className="font-extrabold text-[#111] hover:text-brand">
+                      <Link href={`/ipo/${ipo.slug}`} className="font-extrabold text-[#111] hover:text-brand break-words">
                         {ipo.name}
                       </Link>
                     </td>

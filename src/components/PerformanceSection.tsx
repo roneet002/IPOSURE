@@ -46,7 +46,7 @@ export default function PerformanceSection({
 
   return (
     <div>
-      <SectionHeading
+      <SectionHeading secKey="sec.home.s4"
         eyebrow={t("sections.performance.eyebrow")}
         title={t("sections.performance.title")}
         subtitle={t("performance.subtitle")}
@@ -98,7 +98,7 @@ export default function PerformanceSection({
                       className={`${idx % 2 ? "bg-soft/70" : "bg-white"} border-b border-line last:border-0`}
                     >
                       <td className="px-5 py-4">
-                        <Link href={`/ipo/${ipo.slug}`} className="font-extrabold text-[#111] hover:text-brand">
+                        <Link href={`/ipo/${ipo.slug}`} className="font-extrabold text-[#111] hover:text-brand break-words">
                           {ipo.name}
                         </Link>
                       </td>

@@ -51,6 +51,17 @@ Dates IST (Asia/Kolkata) me. "Verified" = khud check kiya (browser/screenshot/cu
 
 - `DOCS/` folder dono projects me (yehi files)
 
+## 2026-12-05 — Section-wise admin + overflow + SEO mirror (IPOSURE)
+
+- Configurability mirror: layout me SettingsProvider; SectionHeading "use client" + secKey;
+  home components s1-s9 + inline FAQ s10; PageHero async secKey/locale; 17 inner pages par
+  secKey+locale; admin Settings "Page Sections" editor + API SECTION_KEY_RE
+- Overflow robustness: hero h1 break-words, card titles/excerpts line-clamp-3, table name
+  cells break-words
+- SEO: static OG + twitter image (navy/white/orange 1200x630); og:image meta port 3000 par
+  verified (PNG 200)
+- tsc --noEmit clean; /en, /en/gmp, /en/about, /en/calendar, /admin/login smoke 200 (Verified)
+
 ## Known deviations / notes
 
 - IPOSURE1 home GMP section me explainer box right column me hai (mock ke mutabiq), row order

@@ -18,7 +18,7 @@ export default function RecentlyListedTable({ ipos }: { ipos: Ipo[] }) {
 
   return (
     <div>
-      <SectionHeading
+      <SectionHeading secKey="sec.home.s8"
         eyebrow={t("sections.recentlyListed.eyebrow")}
         title={t("sections.recentlyListed.title")}
         right={
@@ -67,7 +67,7 @@ export default function RecentlyListedTable({ ipos }: { ipos: Ipo[] }) {
                       className={`${idx % 2 ? "bg-soft/70" : "bg-white"} border-b border-line last:border-0`}
                     >
                       <td className="px-5 py-4">
-                        <Link href={`/ipo/${ipo.slug}`} className="font-extrabold text-[#111] hover:text-brand">
+                        <Link href={`/ipo/${ipo.slug}`} className="font-extrabold text-[#111] hover:text-brand break-words">
                           {ipo.name}
                         </Link>
                       </td>

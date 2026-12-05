@@ -11,6 +11,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import ScrollTopButton from "@/components/ScrollTopButton";
+import { SettingsProvider } from "@/components/SettingsContext";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -87,7 +88,8 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${archivo.variable} ${fraunces.variable}`}>
       <body>
         <NextIntlClientProvider>
-          {!dbUp && (
+          <SettingsProvider value={settings}>
+            {!dbUp && (
             <div className="bg-navy text-white text-center text-xs font-bold py-2 px-4">
               Database connect nahi hua — pehle MariaDB start karke{" "}
               <code className="bg-white/15 rounded px-1.5 py-0.5">node scripts/setup.mjs</code> chalayein.
@@ -101,6 +103,7 @@ export default async function LocaleLayout({
             socials={JSON.parse(settings["socials"] ?? "{}")}
           />
           <ScrollTopButton />
+          </SettingsProvider>
         </NextIntlClientProvider>
         <JsonLd data={orgJsonLd} />
       </body>

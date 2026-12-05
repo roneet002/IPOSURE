@@ -102,7 +102,7 @@ export default function IpoCalendar({
 
   return (
     <div>
-      <SectionHeading
+      <SectionHeading secKey="sec.home.s3"
         eyebrow={t("sections.calendar.eyebrow")}
         title={t("sections.calendar.title")}
         subtitle={`${monthLabel} — ${t("calendar.subtitle")}`}

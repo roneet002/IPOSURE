@@ -23,7 +23,7 @@ export default function OpenIposTable({ ipos }: { ipos: Ipo[] }) {
 
   return (
     <div>
-      <SectionHeading
+      <SectionHeading secKey="sec.home.s1"
         eyebrow={t("sections.openIpos.eyebrow")}
         title={t("sections.openIpos.title")}
         eyebrowColor="red"
@@ -77,7 +77,7 @@ export default function OpenIposTable({ ipos }: { ipos: Ipo[] }) {
                           {ipo.name.trim().charAt(0).toUpperCase()}
                         </span>
                         <div>
-                          <p className="font-extrabold text-[#111]">{ipo.name}</p>
+                          <p className="font-extrabold text-[#111] break-words">{ipo.name}</p>
                           <p className="text-[11px] text-muted font-semibold mt-0.5">
                             {tb(ipo.category === "mainboard" ? "mainboard" : "sme")}
                             {ipo.tag ? ` • ${tb(ipo.tag)}` : ""}
