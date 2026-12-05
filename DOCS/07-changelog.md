@@ -1,0 +1,60 @@
+# 07 — Changelog (project __PROJ__)
+
+Dates IST (Asia/Kolkata) me. "Verified" = khud check kiya (browser/screenshot/curl/build),
+"Untested" = code likha hai par abhi run nahi kiya.
+
+## 2026-12-04 — Initial full-stack build
+
+- Next.js 16 + React 19 + TS + Tailwind v4 scaffold; MariaDB portable (3307) schema + seed
+- Auth (superadmin/admin/editor), page-wise admin panel, REST JSON APIs (public + admin)
+- Public pages: home, open/upcoming/recently-listed, ipo detail, gmp, gmp-guide, allotment,
+  calendar, performance, news(+detail), podcast, basics(+detail), faq, glossary, about,
+  contact, privacy, terms
+- i18n EN/HI; SEO metadata + sitemap + robots + JSON-LD
+- Build + smoke tests pass (Verified)
+
+## 2026-12-04 — Home UI reference-design parity (IPOSURE)
+
+- Hero trailing-dot strip, `max-w-[480px]` title wrap fix, footer parity
+- `npm run build` clean; routes `/en`, `/hi`, `/admin/login`, APIs smoke OK (Verified)
+
+## 2026-12-04/05 — IPOSURE1 clone + red-yellow-white UI
+
+- Poora project `D:\WORK\IPOSURE1` par clone (alag port 3001, alag DB `iposure1`, alag `.env`)
+- `db/schema.sql` me `USE iposure1` fix (seed pehle fail ho raha tha) (Verified)
+- Naya design system: maroon TopBar, white header, cream hero + search card, numbered
+  sections 1–11, black centered footer — details [08-ui-design.md](./08-ui-design.md)
+- `src/messages/{en,hi}.json` me `one` namespace (94 keys) add
+- UI parity screenshot bands se verify ki: topbar/header/hero/sections/footer (Verified)
+
+## 2026-12-05 — IPOSURE1 polish fixes
+
+- `globals.css`: `.bar-track`/`.bar-fill` me `block` add (progress bars blob ban rahe the) (Verified)
+- `IpoCalendar`: month label `toLocaleDateString(..., {month:"short"})` → cells "1 Dec";
+  heading se duplicate year hataya (Verified)
+- `PodcastSection`: title se "IPO SURE" prefix + double "Ep N" hataya → "Ep 12 — Is Hafte Ke IPO Samjho" (Verified)
+- `Footer`: pehla link literal "About" (Verified)
+- `page.tsx`: home sections me sirf `category='mainboard'` rows (mock: "No SME") (Verified)
+- `queries.ts`: `getLearnArticles` me `content` column select (basics excerpt missing tha) (Verified)
+- `BasicsFaq`: markdown-safe `excerpt()` helper (Verified)
+- DB `settings`: `hero_title.*` = "Har Mainboard IPO." / "हर Mainboard IPO," (hi me line-2
+  duplication fix), `hero_subtitle.*` = mock positioning line, `hero_eyebrow.*` updated (Verified on page)
+
+## 2026-12-05 — Scroll-to-top button (dono projects)
+
+- `src/components/ScrollTopButton.tsx` (client): scrollY > 400 par dikhta hai, click par
+  `window.scrollTo({top:0, behavior:"smooth"})`, top par pahunch ke hide
+- Render: `[locale]/layout.tsx` me Footer ke baad — IPOSURE **aur** IPOSURE1 dono me
+- Browser se verify: scroll par opacity 1, click par scrollY 0, phir opacity 0 (Verified dono ports)
+
+## 2026-12-05 — Documentation
+
+- `DOCS/` folder dono projects me (yehi files)
+
+## Known deviations / notes
+
+- IPOSURE1 home GMP section me explainer box right column me hai (mock ke mutabiq), row order
+  mock se match karti hai
+- Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein
+- Allotment check deterministic demo hash hai (real registrar integration nahi)
+- MongoDB service aur port 3306 MariaDB service ko kabhi touch nahi kiya
