@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Ipo } from "@/lib/types";
 import { fmtDateShort, fmtPrice } from "@/lib/format";
+import { stripHtml } from "@/lib/richtext";
 import SectionHeading from "./SectionHeading";
 
 export default function UpcomingCards({ ipos }: { ipos: Ipo[] }) {
@@ -60,7 +61,7 @@ export default function UpcomingCards({ ipos }: { ipos: Ipo[] }) {
                     {ipo.name}
                   </h3>
                 </Link>
-                <p className="text-[13px] text-muted mt-2 leading-relaxed line-clamp-3 break-words">{ipo.about}</p>
+                <p className="text-[13px] text-muted mt-2 leading-relaxed line-clamp-3 break-words">{stripHtml(ipo.about)}</p>
 
                 <div className="border-t border-dashed border-line-dark mt-4 pt-3 flex items-center justify-between gap-3">
                   <span className="font-extrabold text-[13px] text-[#111] whitespace-nowrap">

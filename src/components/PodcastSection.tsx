@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import type { Podcast } from "@/lib/types";
 import { fmtDateShort } from "@/lib/format";
+import RichContent from "@/components/RichContent";
 import SectionHeading from "./SectionHeading";
 
 function PlayCircle({ size, onClick, label }: { size: number; onClick?: () => void; label: string }) {
@@ -94,7 +95,7 @@ export default function PodcastSection({
             </div>
           </div>
 
-          <p className="text-[13px] text-muted mt-5 leading-relaxed">{featured.description}</p>
+          <RichContent html={featured.description} className="text-[13px] text-muted mt-5 leading-relaxed" fallback={null} />
 
           <div className="flex items-center gap-3 mt-5">
             <span className="flex-1 h-1.5 bg-[#d9dadc] rounded-full overflow-hidden">
