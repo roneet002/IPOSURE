@@ -7,6 +7,8 @@
 export interface SectionField {
   key: string;
   label: string;
+  /** true = single (non locale-paired) input, e.g. a URL */
+  single?: boolean;
 }
 
 export interface SectionGroup {
@@ -22,6 +24,9 @@ const home = (n: number, name: string): SectionGroup => ({
     { key: `sec.home.s${n}.eyebrow`, label: "Eyebrow" },
     { key: `sec.home.s${n}.title`, label: "Title" },
     { key: `sec.home.s${n}.sub`, label: "Subtitle" },
+    { key: `sec.home.s${n}.content`, label: "Extra content line" },
+    { key: `sec.home.s${n}.cta_label`, label: "CTA button label" },
+    { key: `sec.home.s${n}.cta_href`, label: "CTA link (URL)", single: true },
   ],
 });
 
@@ -32,6 +37,9 @@ const page = (id: string, name: string): SectionGroup => ({
     { key: `sec.page.${id}.eyebrow`, label: "Eyebrow" },
     { key: `sec.page.${id}.title`, label: "Title" },
     { key: `sec.page.${id}.sub`, label: "Subtitle" },
+    { key: `sec.page.${id}.content`, label: "Extra content line" },
+    { key: `sec.page.${id}.cta_label`, label: "CTA button label" },
+    { key: `sec.page.${id}.cta_href`, label: "CTA link (URL)", single: true },
   ],
 });
 
@@ -66,4 +74,5 @@ export const CONTENT_MANIFEST: SectionGroup[] = [
 ];
 
 /** API allowlist ke liye: valid `sec.*` override key pattern. */
-export const SECTION_KEY_RE = /^sec\.(home\.s\d+|page\.[a-zA-Z]+)\.(title|sub|eyebrow)\.(en|hi)$/;
+export const SECTION_KEY_RE =
+  /^sec\.(home\.s\d+|page\.[a-zA-Z]+)\.((title|sub|eyebrow|content|cta_label)\.(en|hi)|cta_href)$/;
