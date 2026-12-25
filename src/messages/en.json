@@ -1,10 +1,10 @@
 {
-  "brand": "IPO SURE",
+  "brand": "MoneyNaama",
   "nav": {
     "openIpos": "Open IPOs",
     "upcoming": "Upcoming",
     "recentlyListed": "Recently Listed",
-    "gmp": "GMP",
+    "performance": "Performance",
     "news": "News",
     "checkAllotment": "Check Allotment",
     "menu": "Menu",
@@ -12,18 +12,18 @@
   },
   "hero": {
     "ctaPrimary": "Explore Open IPOs",
-    "ctaSecondary": "Today's GMP",
+    "ctaSecondary": "Listing Performance",
     "statOpen": "Open Now",
     "statTopSub": "Top Subscription",
     "statBestListing": "Best Listing",
-    "topGmp": "TOP GMP TODAY",
-    "estListingGain": "EST. LISTING GAIN",
+    "topOpen": "TOP OPEN IPO",
+    "issueSize": "ISSUE SIZE",
     "subscription": "SUBSCRIPTION",
     "activeIpos": "Active IPOs",
     "thisWeek": "This week",
     "topSubscription": "Top Subscription",
     "bestListingGain": "Best Listing Gain",
-    "highestGmp": "Highest GMP",
+    "largestIssue": "Largest Issue",
     "priceLot": "Price {min} – {max} • Lot {lot}",
     "activeListTitle": "MOST ACTIVE IPOS",
     "gainListTitle": "MOST LISTING GAINS",
@@ -64,10 +64,6 @@
       "eyebrow": "08 — LISTING RESULTS",
       "title": "Recently Listed"
     },
-    "gmp": {
-      "eyebrow": "09 — GREY MARKET",
-      "title": "GMP Table"
-    },
     "faq": {
       "eyebrow": "10 — FAQ",
       "title": "Sawaal, seedhe jawaab"
@@ -78,7 +74,6 @@
     "price": "Price",
     "lot": "Lot",
     "dates": "Dates",
-    "gmp": "GMP",
     "subscription": "Subscription",
     "action": "Action",
     "viewDetails": "View Details",
@@ -91,17 +86,11 @@
     "gainFromIssue": "Gain from Issue %",
     "gainLoss": "Gain / Loss",
     "listedOn": "Listed On",
-    "trend": "Trend",
-    "estListingGain": "Est. Listing Gain",
-    "rising": "Rising",
-    "falling": "Falling",
-    "stable": "Stable",
     "topGainers": "Top Gainers",
     "topLosers": "Top Losers",
     "all": "All",
     "searchOpen": "Search open IPO…",
-    "searchListed": "Search listed company…",
-    "searchGmp": "Search GMP…"
+    "searchListed": "Search listed company…"
   },
   "badges": {
     "mainboard": "Mainboard",
@@ -179,13 +168,6 @@
     "shares": "shares",
     "reminderSet": "Reminder set — aapko date yaad rahegi!"
   },
-  "gmp": {
-    "howToRead": "GMP kaise padhein?",
-    "tip1": "GMP + Issue Price = expected listing price ka rough idea.",
-    "tip2": "Sirf GMP par decision mat lein — subscription aur business bhi dekhein.",
-    "tip3": "GMP din me kai baar badal sakta hai.",
-    "nextUpdate": "Next update: Today, 12:30 PM"
-  },
   "faq": {
     "subtitle": "IPO ke common sawaal — UPI mandate se lekar allotment tak. Kisi bhi sawaal par tap karke jawaab dekhein.",
     "stillDoubt": "Abhi bhi doubt hai?",
@@ -193,17 +175,17 @@
     "noFaqs": "Abhi koi FAQ nahi hai."
   },
   "footer": {
-    "about": "IPO, GMP aur listing ki simple, honest jaankari.",
+    "about": "IPO, listing aur market ki simple, honest jaankari.",
     "openIpos": "Open IPOs",
-    "gmp": "GMP",
+    "performance": "Listing Performance",
     "allotment": "Allotment",
     "explore": "EXPLORE",
     "upcomingIpos": "Upcoming IPOs",
     "recentlyListed": "Recently Listed",
-    "gmpToday": "GMP Today",
+    "news": "News",
     "learn": "LEARN",
     "ipoBasics": "IPO Basics",
-    "gmpGuide": "GMP Guide",
+    "calendar": "IPO Calendar",
     "allotmentCheck": "Allotment Check",
     "glossary": "Glossary",
     "newsletterTitle": "Daily IPO alert chahiye?",
@@ -211,7 +193,7 @@
     "newsletterCta": "Get Daily Summary",
     "newsletterDone": "Subscribed! Ab har subah summary aayegi.",
     "emailPlaceholder": "aap@email.com",
-    "copyright": "© {year} IPO SURE",
+    "copyright": "© {year} MoneyNaama",
     "aboutLink": "About",
     "privacy": "Privacy",
     "terms": "Terms",
@@ -219,18 +201,18 @@
     "disclaimer": "Disclaimer: Yeh investment advice nahi hai."
   },
   "common": {
-    "dummyNote": "Dummy data • GMP indicative only • Invest karne se pehle prospectus padhein.",
+    "dummyNote": "Dummy data • Figures indicative only • Invest karne se pehle prospectus padhein.",
     "noData": "Abhi koi data nahi hai.",
     "loading": "Loading...",
     "language": "भाषा",
     "viewSite": "View site",
-    "viewGmp": "View Today's GMP",
+    "viewUpcoming": "View Upcoming IPOs",
     "fullCalendar": "Full IPO Calendar"
   },
   "pages": {
     "openIpos": {
       "title": "Open IPOs — Live Mainboard & SME Issues",
-      "subtitle": "Abhi khule sab IPOs — price band, lot size, GMP aur subscription ke saath."
+      "subtitle": "Abhi khule sab IPOs — price band, lot size aur subscription ke saath."
     },
     "upcoming": {
       "title": "Upcoming IPOs — DRHP Filed & Coming Soon",
@@ -239,10 +221,6 @@
     "recentlyListed": {
       "title": "Recently Listed IPOs — Listing Gains & Losses",
       "subtitle": "Recent listings ka performance — issue price se listing price tak."
-    },
-    "gmp": {
-      "title": "IPO GMP Today — Grey Market Premium",
-      "subtitle": "Aaj ka grey market premium — indicative only, din me kai baar update hota hai."
     },
     "allotment": {
       "title": "IPO Allotment Status — Check Online",
@@ -278,16 +256,12 @@
       "subtitle": "IPO ki duniya me naye ho? Yahan se shuru karein.",
       "readArticle": "Read article"
     },
-    "gmpGuide": {
-      "title": "GMP Guide — Grey Market Premium Samjhein",
-      "subtitle": "GMP kya hai, kaise padhein aur kya avoid karein."
-    },
     "about": {
-      "title": "About IPO SURE",
+      "title": "About MoneyNaama",
       "subtitle": "Har IPO ka ek saaf-saaf page — yahi hamara mission hai."
     },
     "contact": {
-      "title": "Contact IPO SURE",
+      "title": "Contact MoneyNaama",
       "subtitle": "Sawaal, feedback ya suggestion — humein likhein."
     },
     "privacy": {
@@ -296,7 +270,7 @@
     },
     "terms": {
       "title": "Terms of Use",
-      "subtitle": "IPO SURE use karne ke niyam."
+      "subtitle": "MoneyNaama use karne ke niyam."
     },
     "notFound": {
       "title": "Page nahi mila",
@@ -324,7 +298,6 @@
     "total": "Total",
     "timeline": "Allotment Journey",
     "status": "Status",
-    "gmpToday": "GMP Today",
     "notFound": "IPO nahi mila",
     "back": "Wapas jayein"
   },

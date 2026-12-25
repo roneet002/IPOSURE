@@ -64,21 +64,6 @@ CREATE TABLE IF NOT EXISTS ipos (
 ) ENGINE=InnoDB;
 
 -- ------------------------------------------------------------
--- GMP (grey market premium) — one row per active IPO
--- ------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS gmp (
-  id                   INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  ipo_id               INT UNSIGNED NOT NULL,
-  gmp                  DECIMAL(10,2) NOT NULL DEFAULT 0,
-  est_listing_gain_pct DECIMAL(6,2)  NOT NULL DEFAULT 0,
-  trend                ENUM('up','down','stable') NOT NULL DEFAULT 'stable',
-  updated_at           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  UNIQUE KEY uq_gmp_ipo (ipo_id),
-  CONSTRAINT fk_gmp_ipo FOREIGN KEY (ipo_id) REFERENCES ipos(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
 -- Subscription figures
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS subscriptions (
@@ -190,7 +175,7 @@ CREATE TABLE IF NOT EXISTS glossary (
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS learn (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  type       ENUM('basics','gmp-guide') NOT NULL DEFAULT 'basics',
+  type       ENUM('basics') NOT NULL DEFAULT 'basics',
   title      VARCHAR(300) NOT NULL,
   slug       VARCHAR(320) NOT NULL,
   content    MEDIUMTEXT NULL,

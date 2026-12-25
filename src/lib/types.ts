@@ -26,9 +26,6 @@ export interface Ipo {
   status: IpoStatus;
   drhp_filed: number;
   watchlist: number;
-  gmp: number | null;
-  est_listing_gain_pct: number | null;
-  trend: "up" | "down" | "stable" | null;
   sub_total: number | null;
   sub_qib: number | null;
   sub_nii: number | null;
@@ -87,7 +84,7 @@ export interface GlossaryTerm {
 
 export interface LearnArticle {
   id: number;
-  type: "basics" | "gmp-guide";
+  type: "basics";
   title: string;
   slug: string;
   content: string | null;

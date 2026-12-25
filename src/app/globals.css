@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* IPO SURE design tokens (from the reference homepage) */
+  /* MoneyNaama design tokens (from the reference homepage) */
   --color-brand: #d32f2f;
   --color-brand-dark: #b71c1c;
   --color-cta: #ffc107;

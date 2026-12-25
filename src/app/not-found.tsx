@@ -26,7 +26,7 @@ export default function GlobalNotFound() {
               textDecoration: "none",
             }}
           >
-            Go to IPO SURE →
+            Go to MoneyNaama →
           </Link>
         </main>
       </body>

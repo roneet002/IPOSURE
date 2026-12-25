@@ -1,10 +1,10 @@
 {
-  "brand": "IPO SURE",
+  "brand": "MoneyNaama",
   "nav": {
     "openIpos": "ओपन IPO",
     "upcoming": "आने वाले",
     "recentlyListed": "हाल में लिस्टेड",
-    "gmp": "GMP",
+    "performance": "परफॉर्मेंस",
     "news": "न्यूज़",
     "checkAllotment": "अलॉटमेंट देखें",
     "menu": "मेनू",
@@ -12,18 +12,18 @@
   },
   "hero": {
     "ctaPrimary": "ओपन IPO देखें",
-    "ctaSecondary": "आज का GMP",
+    "ctaSecondary": "लिस्टिंग परफॉर्मेंस",
     "statOpen": "अभी खुले",
     "statTopSub": "टॉप सब्सक्रिप्शन",
     "statBestListing": "बेस्ट लिस्टिंग",
-    "topGmp": "आज का टॉप GMP",
-    "estListingGain": "अनुमानित लिस्टिंग गेन",
+    "topOpen": "टॉप ओपन IPO",
+    "issueSize": "इश्यू साइज़",
     "subscription": "सब्सक्रिप्शन",
     "activeIpos": "एक्टिव IPO",
     "thisWeek": "इस हफ्ते",
     "topSubscription": "टॉप सब्सक्रिप्शन",
     "bestListingGain": "बेस्ट लिस्टिंग गेन",
-    "highestGmp": "सबसे ऊँचा GMP",
+    "largestIssue": "सबसे बड़ा इश्यू",
     "priceLot": "प्राइस {min} – {max} • लॉट {lot}",
     "activeListTitle": "सबसे एक्टिव IPO",
     "gainListTitle": "सबसे ज़्यादा लिस्टिंग गेन",
@@ -64,10 +64,6 @@
       "eyebrow": "08 — लिस्टिंग रिज़ल्ट",
       "title": "हाल में लिस्टेड"
     },
-    "gmp": {
-      "eyebrow": "09 — ग्रे मार्केट",
-      "title": "GMP टेबल"
-    },
     "faq": {
       "eyebrow": "10 — सवाल-जवाब",
       "title": "सवाल, सीधे जवाब"
@@ -78,7 +74,6 @@
     "price": "प्राइस",
     "lot": "लॉट",
     "dates": "तारीखें",
-    "gmp": "GMP",
     "subscription": "सब्सक्रिप्शन",
     "action": "एक्शन",
     "viewDetails": "डिटेल देखें",
@@ -91,17 +86,11 @@
     "gainFromIssue": "इश्यू से गेन %",
     "gainLoss": "गेन / लॉस",
     "listedOn": "लिस्टेड",
-    "trend": "ट्रेंड",
-    "estListingGain": "अनुमानित लिस्टिंग गेन",
-    "rising": "बढ़ रहा",
-    "falling": "गिर रहा",
-    "stable": "स्थिर",
     "topGainers": "टॉप गेनर्स",
     "topLosers": "टॉप लूज़र्स",
     "all": "सभी",
     "searchOpen": "ओपन IPO खोजें…",
-    "searchListed": "लिस्टेड कंपनी खोजें…",
-    "searchGmp": "GMP खोजें…"
+    "searchListed": "लिस्टेड कंपनी खोजें…"
   },
   "badges": {
     "mainboard": "मेनबोर्ड",
@@ -179,13 +168,6 @@
     "shares": "शेयर",
     "reminderSet": "रिमाइंडर सेट! आपको तारीख याद रहेगी।"
   },
-  "gmp": {
-    "howToRead": "GMP कैसे पढ़ें?",
-    "tip1": "GMP + इश्यू प्राइस = अपेक्षित लिस्टिंग प्राइस का मोटा अंदाज़ा।",
-    "tip2": "सिर्फ GMP पर फैसला न लें — सब्सक्रिप्शन और बिज़नेस भी देखें।",
-    "tip3": "GMP दिन में कई बार बदल सकता है।",
-    "nextUpdate": "अगला अपडेट: आज, 12:30 PM"
-  },
   "faq": {
     "subtitle": "IPO के आम सवाल — UPI मैंडेट से लेकर अलॉटमेंट तक। किसी भी सवाल पर टैप करके जवाब देखें।",
     "stillDoubt": "अभी भी संदेह है?",
@@ -193,17 +175,17 @@
     "noFaqs": "अभी कोई FAQ नहीं है।"
   },
   "footer": {
-    "about": "IPO, GMP और लिस्टिंग की सरल, ईमानदार जानकारी।",
+    "about": "IPO, लिस्टिंग और मार्केट की सरल, ईमानदार जानकारी।",
     "openIpos": "ओपन IPO",
-    "gmp": "GMP",
+    "performance": "लिस्टिंग परफॉर्मेंस",
     "allotment": "अलॉटमेंट",
     "explore": "एक्सप्लोर",
     "upcomingIpos": "अपकमिंग IPO",
     "recentlyListed": "हाल में लिस्टेड",
-    "gmpToday": "आज का GMP",
+    "news": "न्यूज़",
     "learn": "सीखें",
     "ipoBasics": "IPO बेसिक्स",
-    "gmpGuide": "GMP गाइड",
+    "calendar": "IPO कैलेंडर",
     "allotmentCheck": "अलॉटमेंट चेक",
     "glossary": "ग्लॉसरी",
     "newsletterTitle": "रोज़ाना IPO अलर्ट चाहिए?",
@@ -211,7 +193,7 @@
     "newsletterCta": "डेली सारांश पाएँ",
     "newsletterDone": "सब्सक्राइब हो गया! अब हर सुबह सारांश आएगा।",
     "emailPlaceholder": "aap@email.com",
-    "copyright": "© {year} IPO SURE",
+    "copyright": "© {year} MoneyNaama",
     "aboutLink": "हमारे बारे में",
     "privacy": "प्राइवेसी",
     "terms": "शर्तें",
@@ -219,18 +201,18 @@
     "disclaimer": "अस्वीकरण: यह निवेश सलाह नहीं है।"
   },
   "common": {
-    "dummyNote": "डेमो डेटा • GMP केवल संकेतात्मक • निवेश से पहले प्रॉस्पेक्टस पढ़ें।",
+    "dummyNote": "डेमो डेटा • आँकड़े केवल संकेतात्मक • निवेश से पहले प्रॉस्पेक्टस पढ़ें।",
     "noData": "अभी कोई डेटा नहीं है।",
     "loading": "लोड हो रहा है...",
     "language": "Language",
     "viewSite": "साइट देखें",
-    "viewGmp": "आज का GMP देखें",
+    "viewUpcoming": "अपकमिंग IPO देखें",
     "fullCalendar": "पूरा IPO कैलेंडर"
   },
   "pages": {
     "openIpos": {
       "title": "ओपन IPO — लाइव मेनबोर्ड और SME इश्यू",
-      "subtitle": "अभी खुले सभी IPO — प्राइस बैंड, लॉट साइज़, GMP और सब्सक्रिप्शन के साथ।"
+      "subtitle": "अभी खुले सभी IPO — प्राइस बैंड, लॉट साइज़ और सब्सक्रिप्शन के साथ।"
     },
     "upcoming": {
       "title": "अपकमिंग IPO — DRHP फाइल और जल्द आने वाले",
@@ -239,10 +221,6 @@
     "recentlyListed": {
       "title": "हाल में लिस्टेड IPO — लिस्टिंग गेन और लॉस",
       "subtitle": "हाल की लिस्टिंग का परफॉर्मेंस — इश्यू प्राइस से लिस्टिंग प्राइस तक।"
-    },
-    "gmp": {
-      "title": "आज का IPO GMP — ग्रे मार्केट प्रीमियम",
-      "subtitle": "आज का ग्रे मार्केट प्रीमियम — केवल संकेतात्मक, दिन में कई बार अपडेट होता है।"
     },
     "allotment": {
       "title": "IPO अलॉटमेंट स्टेटस — ऑनलाइन चेक करें",
@@ -278,16 +256,12 @@
       "subtitle": "IPO की दुनिया में नए हैं? यहाँ से शुरू करें।",
       "readArticle": "आर्टिकल पढ़ें"
     },
-    "gmpGuide": {
-      "title": "GMP गाइड — ग्रे मार्केट प्रीमियम समझें",
-      "subtitle": "GMP क्या है, कैसे पढ़ें और क्या न करें।"
-    },
     "about": {
-      "title": "IPO SURE के बारे में",
+      "title": "MoneyNaama के बारे में",
       "subtitle": "हर IPO का एक साफ-साफ पेज — यही हमारा मिशन है।"
     },
     "contact": {
-      "title": "IPO SURE से संपर्क करें",
+      "title": "MoneyNaama से संपर्क करें",
       "subtitle": "सवाल, फीडबैक या सुझाव — हमें लिखें।"
     },
     "privacy": {
@@ -296,7 +270,7 @@
     },
     "terms": {
       "title": "उपयोग की शर्तें",
-      "subtitle": "IPO SURE इस्तेमाल करने के नियम।"
+      "subtitle": "MoneyNaama इस्तेमाल करने के नियम।"
     },
     "notFound": {
       "title": "पेज नहीं मिला",
@@ -324,7 +298,6 @@
     "total": "कुल",
     "timeline": "अलॉटमेंट सफर",
     "status": "स्टेटस",
-    "gmpToday": "आज का GMP",
     "notFound": "IPO नहीं मिला",
     "back": "वापस जाएँ"
   },

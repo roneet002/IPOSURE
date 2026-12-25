@@ -53,7 +53,6 @@ export default function OpenIposTable({ ipos }: { ipos: Ipo[] }) {
                   <th className="px-5 py-3.5">{t("table.price")}</th>
                   <th className="px-5 py-3.5">{t("table.lot")}</th>
                   <th className="px-5 py-3.5">{t("table.dates")}</th>
-                  <th className="px-5 py-3.5">{t("table.gmp")}</th>
                   <th className="px-5 py-3.5">{t("table.subscription")}</th>
                   <th className="px-5 py-3.5">{t("table.action")}</th>
                 </tr>
@@ -61,7 +60,7 @@ export default function OpenIposTable({ ipos }: { ipos: Ipo[] }) {
               <tbody>
                 {filtered.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-5 py-10 text-center text-muted font-semibold">
+                    <td colSpan={6} className="px-5 py-10 text-center text-muted font-semibold">
                       {t("common.noData")}
                     </td>
                   </tr>
@@ -93,9 +92,6 @@ export default function OpenIposTable({ ipos }: { ipos: Ipo[] }) {
                     <td className="px-5 py-3.5 text-[#333]">{ipo.lot_size ?? "—"}</td>
                     <td className="px-5 py-3.5 text-[#333] whitespace-nowrap">
                       {fmtDateShort(ipo.open_date, locale)} – {fmtDateShort(ipo.close_date, locale)}
-                    </td>
-                    <td className="px-5 py-3.5 font-extrabold text-gain">
-                      {ipo.gmp !== null ? fmtPrice(ipo.gmp) : "—"}
                     </td>
                     <td className="px-5 py-3.5 font-extrabold text-[#111]">
                       {ipo.sub_total !== null ? `${ipo.sub_total.toFixed(2)}×` : "—"}

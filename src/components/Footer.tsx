@@ -40,17 +40,17 @@ export default function Footer({
     { href: "/open-ipos", label: t("footer.openIpos") },
     { href: "/upcoming-ipos", label: t("footer.upcomingIpos") },
     { href: "/recently-listed", label: t("footer.recentlyListed") },
-    { href: "/gmp", label: t("footer.gmpToday") },
+    { href: "/performance", label: t("footer.performance") },
   ];
   const learn = [
     { href: "/basics", label: t("footer.ipoBasics") },
-    { href: "/gmp-guide", label: t("footer.gmpGuide") },
+    { href: "/calendar", label: t("footer.calendar") },
     { href: "/allotment", label: t("footer.allotmentCheck") },
     { href: "/glossary", label: t("footer.glossary") },
   ];
   const pills = [
     { href: "/open-ipos", label: t("footer.openIpos") },
-    { href: "/gmp", label: t("footer.gmp") },
+    { href: "/news", label: t("footer.news") },
     { href: "/allotment", label: t("footer.allotment") },
   ];
 
@@ -156,7 +156,7 @@ export default function Footer({
             <Link href="/about" className="hover:text-brand">{t("footer.aboutLink")}</Link> •{" "}
             <Link href="/privacy" className="hover:text-brand">{t("footer.privacy")}</Link> •{" "}
             <Link href="/terms" className="hover:text-brand">{t("footer.terms")}</Link> •{" "}
-            <a href={`mailto:${contactEmail || "hello@iposure.com"}`} className="hover:text-brand">
+            <a href={`mailto:${contactEmail || "hello@moneynaama.com"}`} className="hover:text-brand">
               {t("footer.contact")}
             </a>
           </p>

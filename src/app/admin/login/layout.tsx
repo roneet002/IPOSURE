@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "../../globals.css";
 
 export const metadata: Metadata = {
-  title: "Admin Login — IPO SURE",
+  title: "Admin Login — MoneyNaama",
   robots: { index: false, follow: false },
 };
 

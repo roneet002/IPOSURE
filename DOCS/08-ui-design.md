@@ -24,7 +24,7 @@ Fonts: `--font-sans` Archivo, `--font-display` Fraunces (`src/lib/fonts.ts`).
 
 1. Header (white, sticky): wordmark + nav + language pills + CTA
 2. Hero: left title (serif, `max-w-[480px]` wrap) + orange square accent; right search/CTA card
-3. Stat strip + section cards (open IPO, upcoming, recently listed, GMP, subscription,
+3. Stat strip + section cards (open IPO, upcoming, recently listed, subscription,
    allotment, calendar, performance, news, podcast, basics/faq)
 4. Footer: dark, columns + disclaimer
 5. **ScrollTopButton**: fixed bottom-right red circle, scroll > 400px par show, click → top

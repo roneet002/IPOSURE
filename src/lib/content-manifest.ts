@@ -1,5 +1,5 @@
 /**
- * Page-wise / section-wise configurable content ka manifest (IPOSURE).
+ * Page-wise / section-wise configurable content ka manifest (MoneyNaama).
  * Admin → Settings → "Page Sections" me isi manifest se EN+HI fields render hoti hain,
  * aur public pages `sec.*` settings keys ko override ki tarah padhte hain
  * (fallback = messages JSON).
@@ -52,16 +52,13 @@ export const CONTENT_MANIFEST: SectionGroup[] = [
   home(6, "Podcast"),
   home(7, "Upcoming IPOs"),
   home(8, "Recently Listed"),
-  home(9, "GMP Today"),
   home(10, "FAQ"),
   page("openIpos", "Open IPOs page"),
   page("upcomingIpos", "Upcoming IPOs page"),
-  page("gmp", "GMP page"),
   page("allotment", "Allotment page"),
   page("calendar", "Calendar page"),
   page("performance", "Performance page"),
   page("recentlyListed", "Recently Listed page"),
-  page("gmpGuide", "GMP Guide page"),
   page("news", "News page"),
   page("podcast", "Podcast page"),
   page("basics", "Basics page"),

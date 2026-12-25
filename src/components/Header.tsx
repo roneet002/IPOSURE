@@ -18,14 +18,13 @@ export default function Header({ announcement }: { announcement?: string }) {
     { href: "/open-ipos", label: t("nav.openIpos") },
     { href: "/upcoming-ipos", label: t("nav.upcoming") },
     { href: "/recently-listed", label: t("nav.recentlyListed") },
-    { href: "/gmp", label: t("nav.gmp") },
+    { href: "/performance", label: t("nav.performance") },
     { href: "/news", label: t("nav.news") },
     { href: "/faq", label: t("nav.faq") },
   ];
 
-  // The reference design shows the GMP item as the active (red + underlined)
-  // entry while the home page is in view.
-  const isActive = (href: string) => pathname === href || (pathname === "/" && href === "/gmp");
+  // Reference design me home page par ek item active (red + underlined) dikhta he.
+  const isActive = (href: string) => pathname === href || (pathname === "/" && href === "/open-ipos");
 
   return (
     <header className="sticky top-0 z-40">
@@ -49,7 +48,7 @@ export default function Header({ announcement }: { announcement?: string }) {
                 <span className="text-brand">.</span>
               </span>
               <span className="block text-[9px] font-extrabold tracking-[0.24em] text-muted mt-1.5">
-                IPO • GMP • LISTING
+                IPO • NEWS • LISTING
               </span>
             </span>
           </Link>

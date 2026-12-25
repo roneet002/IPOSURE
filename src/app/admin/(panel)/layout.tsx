@@ -5,7 +5,7 @@ import AdminSidebar from "@/components/admin/AdminSidebar";
 import "../../globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Admin — IPO SURE", template: "%s | IPO SURE Admin" },
+  title: { default: "Admin — MoneyNaama", template: "%s | MoneyNaama Admin" },
   robots: { index: false, follow: false },
 };
 

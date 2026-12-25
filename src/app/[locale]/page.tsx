@@ -1,8 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import {
-  getHomeStats, getTopGmp, getOpenIpos, getUpcomingIpos, getRecentlyClosed,
-  getRecentlyListed, getPerformances, getPerformanceHighlights, getGmpTable,
+  getHomeStats, getOpenIpos, getUpcomingIpos, getRecentlyClosed,
+  getRecentlyListed, getPerformances, getPerformanceHighlights,
   getNews, getPodcasts, getFaqs, getSettings, pickLocale, getCalendarMonth,
 } from "@/lib/queries";
 import { safe } from "@/lib/safe";
@@ -15,7 +15,6 @@ import NewsCards from "@/components/NewsCards";
 import PodcastSection from "@/components/PodcastSection";
 import UpcomingCards from "@/components/UpcomingCards";
 import RecentlyListedTable from "@/components/RecentlyListedTable";
-import GmpTable from "@/components/GmpTable";
 import FaqList from "@/components/FaqList";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -27,18 +26,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const year = now.getFullYear();
   const month = now.getMonth() + 1;
 
-  const [settingsR, statsR, topGmpR, openIposR, upcomingR, recentlyClosedR, recentlyListedR,
-    performancesR, highlightsR, gmpTableR, newsR, podcastsR, faqsR, calendarR] = await Promise.all([
+  const [settingsR, statsR, openIposR, upcomingR, recentlyClosedR, recentlyListedR,
+    performancesR, highlightsR, newsR, podcastsR, faqsR, calendarR] = await Promise.all([
     safe(getSettings, {} as Record<string, string>),
-    safe(getHomeStats, { openCount: 0, topSubscription: { value: null, ipo: null }, bestListingGain: { value: null, ipo: null }, highestGmp: { value: null, ipo: null } }),
-    safe(getTopGmp, null),
+    safe(getHomeStats, { openCount: 0, topSubscription: { value: null, ipo: null }, bestListingGain: { value: null, ipo: null }, largestIssue: { value: null, ipo: null } }),
     safe(getOpenIpos, []),
     safe(getUpcomingIpos, []),
     safe(getRecentlyClosed, []),
     safe(getRecentlyListed, []),
     safe(getPerformances, []),
     safe(getPerformanceHighlights, { best: null, weakest: null, mostStable: null }),
-    safe(getGmpTable, []),
     safe(getNews, []),
     safe(getPodcasts, { featured: null, episodes: [] }),
     safe(getFaqs, []),
@@ -47,14 +44,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const settings = settingsR.data;
   const stats = statsR.data;
-  const topGmp = topGmpR.data;
   const openIpos = openIposR.data;
   const upcoming = upcomingR.data;
   const recentlyClosed = recentlyClosedR.data;
   const recentlyListed = recentlyListedR.data.slice(0, 5);
   const performances = performancesR.data;
   const highlights = highlightsR.data;
-  const gmpTable = gmpTableR.data;
   const news = newsR.data.slice(0, 4);
   const podcasts = podcastsR.data;
   const faqs = faqsR.data;
@@ -65,13 +60,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const heroTitle = heroTitleRaw.replace(/\.\s*$/, "");
   const heroSubtitle =
     pickLocale(settings, "hero_subtitle", locale) ||
-    "IPO SURE par open IPOs, upcoming issues aur listing gains — calm layout me, taaki aap bina noise ke decide kar sakein.";
-  const heroEyebrow = pickLocale(settings, "hero_eyebrow", locale) || "IPO • GMP • LISTING — SIMPLIFIED";
+    "MoneyNaama par open IPOs, upcoming issues aur listing gains — calm layout me, taaki aap bina noise ke decide kar sakein.";
+  const heroEyebrow = pickLocale(settings, "hero_eyebrow", locale) || "IPO • LISTING — SIMPLIFIED";
   const activeThisWeek = openIpos.length + upcoming.length;
-  const gmpRanked = [...openIpos]
-    .filter((i) => i.gmp !== null)
-    .sort((a, b) => (b.gmp ?? 0) - (a.gmp ?? 0));
-  const gmpRows = gmpRanked.slice(1, 4);
+  const subRanked = [...openIpos]
+    .filter((i) => i.sub_total !== null)
+    .sort((a, b) => (b.sub_total ?? 0) - (a.sub_total ?? 0));
+  const topOpen = subRanked[0] ?? openIpos[0] ?? null;
+  const topOpenRows = subRanked.slice(1, 4);
   const topSub = stats.topSubscription.value !== null ? `${stats.topSubscription.value.toFixed(2)}×` : "—";
   const bestGain = stats.bestListingGain.value !== null ? fmtPct(stats.bestListingGain.value) : "—";
 
@@ -92,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Link href="/open-ipos" className="btn-brand !px-6 !py-3 !text-[14px]">
                 {pickLocale(settings, "hero_cta_primary", locale) || t("hero.ctaPrimary")} →
               </Link>
-              <Link href="/gmp" className="btn-ghost !px-6 !py-3 !text-[14px] !bg-white">
+              <Link href="/performance" className="btn-ghost !px-6 !py-3 !text-[14px] !bg-white">
                 {pickLocale(settings, "hero_cta_secondary", locale) || t("hero.ctaSecondary")}
               </Link>
             </div>
@@ -109,41 +105,43 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </div>
 
-          {/* TOP GMP TODAY card */}
-          {topGmp && (
+          {/* TOP OPEN IPO card */}
+          {topOpen && (
             <div className="bg-panel rounded-2xl border border-line p-6">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[11px] font-extrabold tracking-[0.14em] text-brand">{t("hero.topGmp")}</p>
+                <p className="text-[11px] font-extrabold tracking-[0.14em] text-brand">{t("hero.topOpen")}</p>
                 <span className="pill-peach">
-                  {t("table.gmp")} {fmtPrice(topGmp.gmp)}
+                  {t("hero.subscription")} {topOpen.sub_total !== null ? `${topOpen.sub_total.toFixed(2)}×` : "—"}
                 </span>
               </div>
               <p className="font-extrabold text-[20px] text-[#111] mt-3">
-                <Link href={`/ipo/${topGmp.slug}`} className="hover:text-brand">{topGmp.name}</Link>
+                <Link href={`/ipo/${topOpen.slug}`} className="hover:text-brand">{topOpen.name}</Link>
               </p>
               <p className="text-[12px] text-muted font-semibold mt-1">
-                {topGmp.price_min !== null && topGmp.price_max !== null
+                {topOpen.price_min !== null && topOpen.price_max !== null
                   ? t("hero.priceLot", {
-                      min: fmtPrice(topGmp.price_min),
-                      max: fmtPrice(topGmp.price_max),
-                      lot: topGmp.lot_size ?? "—",
+                      min: fmtPrice(topOpen.price_min),
+                      max: fmtPrice(topOpen.price_max),
+                      lot: topOpen.lot_size ?? "—",
                     })
                   : ""}
               </p>
               <div className="bg-white rounded-xl px-5 py-4 mt-4 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-[10px] font-extrabold tracking-wider text-muted">{t("hero.estListingGain")}</p>
-                  <p className="font-extrabold text-[22px] text-gain mt-1">{fmtPct(topGmp.est_listing_gain_pct)}</p>
+                  <p className="text-[10px] font-extrabold tracking-wider text-muted">{t("hero.issueSize")}</p>
+                  <p className="font-extrabold text-[22px] text-[#111] mt-1">
+                    {topOpen.issue_size_cr !== null ? `₹${topOpen.issue_size_cr} Cr` : "—"}
+                  </p>
                 </div>
                 <div className="text-right">
                   <p className="text-[10px] font-extrabold tracking-wider text-muted">{t("hero.subscription")}</p>
                   <p className="font-extrabold text-[22px] text-[#111] mt-1">
-                    {topGmp.sub_total !== null ? `${topGmp.sub_total.toFixed(2)}×` : "—"}
+                    {topOpen.sub_total !== null ? `${topOpen.sub_total.toFixed(2)}×` : "—"}
                   </p>
                 </div>
               </div>
               <div className="mt-3 space-y-2">
-                {gmpRows.map((ipo) => (
+                {topOpenRows.map((ipo) => (
                   <Link
                     key={ipo.id}
                     href={`/ipo/${ipo.slug}`}
@@ -151,7 +149,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   >
                     <span className="text-[13px] font-bold text-[#222] truncate">{ipo.name}</span>
                     <span className="text-[13px] font-extrabold text-peach-ink whitespace-nowrap">
-                      {fmtPrice(ipo.gmp)}
+                      {ipo.sub_total !== null ? `${ipo.sub_total.toFixed(2)}×` : "—"}
                     </span>
                   </Link>
                 ))}
@@ -169,7 +167,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               { label: t("hero.activeIpos"), value: String(activeThisWeek), sub: t("hero.thisWeek") },
               { label: t("hero.topSubscription"), value: topSub, sub: stats.topSubscription.ipo ?? "" },
               { label: t("hero.bestListingGain"), value: bestGain, sub: stats.bestListingGain.ipo ?? "" },
-              { label: t("hero.highestGmp"), value: stats.highestGmp.value !== null ? fmtPrice(stats.highestGmp.value) : "—", sub: stats.highestGmp.ipo ?? "" },
+              { label: t("hero.largestIssue"), value: stats.largestIssue.value !== null ? `₹${Math.round(stats.largestIssue.value)} Cr` : "—", sub: stats.largestIssue.ipo ?? "" },
             ].map((c) => (
               <div key={c.label} className="bg-white rounded-xl border border-line px-5 py-4">
                 <p className="font-extrabold text-[26px] text-[#111] leading-none">{c.value}</p>
@@ -217,11 +215,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* ============ 08 — RECENTLY LISTED ============ */}
       <section className="border-t border-line py-14">
         <RecentlyListedTable ipos={recentlyListed} />
-      </section>
-
-      {/* ============ 09 — GMP ============ */}
-      <section className="border-t border-line py-14">
-        <GmpTable ipos={gmpTable} updatedLabel={pickLocale(settings, "gmp_updated_label", locale)} />
       </section>
 
       {/* ============ 10 — FAQ ============ */}

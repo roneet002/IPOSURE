@@ -1,4 +1,4 @@
-# IPO SURE — Documentation (project __PROJ__)
+# MoneyNaama — Documentation (project __PROJ__)
 
 Yeh folder is project ke saare kaam ka proper record hai: kya banaya, kaise chalayein,
 database me kya hai, kaunse APIs hain, admin roles kya karte hain, aur ab tak kya-kya

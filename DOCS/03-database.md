@@ -16,9 +16,6 @@ Ek hi table me company + issue + lifecycle: `name`, `slug` (unique), `logo_url`,
 `allotment_date`, `listing_date`, `status` ENUM(`upcoming`,`open`,`closed`,`listed`),
 `drhp_filed`, `watchlist`, `seo_title`, `seo_description`. Indexes: status, open_date, listing_date.
 
-### gmp
-One row per IPO: `ipo_id` (unique FK), `gmp`, `est_listing_gain_pct`, `trend` ENUM(up/down/stable).
-
 ### subscriptions
 `ipo_id` (unique FK), `qib`, `nii`, `rii`, `total` (times).
 
@@ -41,7 +38,7 @@ Listed snapshot: `ipo_id` (unique FK), `issue_price`, `listing_price`, `listing_
 `term`, `slug` (unique), `definition`, `sort_order`, `status`.
 
 ### learn
-Articles: `type` ENUM(`basics`,`gmp-guide`), `title`, `slug` (unique), `content` (markdown-ish
+Articles: `type` ENUM(`basics`), `title`, `slug` (unique), `content` (markdown-ish
 text), `sort_order`, `status`. Home section 11 (IPOSURE1) isi se excerpt nikalta hai —
 `content` column list query me select hona zaroori hai (2026-12-05 fix).
 
@@ -58,7 +55,7 @@ Key/value (`skey` PK, `sval`). Localized keys suffix ke saath: `hero_title.en`, 
 `seo_description.en`, ... Common keys: `site_name`, `tagline`, `announcement_bar`,
 `hero_eyebrow.*`, `hero_title.*`, `hero_subtitle.*`, `hero_cta_primary.*`, `hero_cta_secondary.*`,
 `newsletter_title.*`, `newsletter_subtitle.*`, `seo_title.*`, `seo_description.*`,
-`disclaimer.*`, `footer_about.*`, `gmp_updated_label.*`, `contact_email`, `contact_phone`,
+`disclaimer.*`, `footer_about.*`, `contact_email`, `contact_phone`,
 `contact_address`, `socials` (JSON string).
 
 ### subscribers

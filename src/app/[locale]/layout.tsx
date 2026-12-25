@@ -29,13 +29,13 @@ export async function generateMetadata({
   } catch {
     /* DB down — use defaults */
   }
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const title = pickLocale(settings, "seo_title", locale) || "IPO SURE — Mainboard IPO List, GMP, Allotment & Listing Performance";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3002";
+  const title = pickLocale(settings, "seo_title", locale) || "MoneyNaama — Mainboard IPO List, Allotment & Listing Performance";
   const description =
     pickLocale(settings, "seo_description", locale) ||
-    "IPO SURE brings every Mainboard IPO on one clean page — open issues, upcoming IPOs, GMP, allotment status, calendar and listing performance.";
+    "MoneyNaama brings every Mainboard IPO on one clean page — open issues, upcoming IPOs, allotment status, calendar and listing performance.";
   return {
-    title: { default: title, template: `%s | IPO SURE` },
+    title: { default: title, template: `%s | MoneyNaama` },
     description,
     metadataBase: new URL(base),
     alternates: {
@@ -44,7 +44,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      siteName: "IPO SURE",
+      siteName: "MoneyNaama",
       title,
       description,
       url: `/${locale}`,
@@ -75,12 +75,12 @@ export default async function LocaleLayout({
     dbUp = false;
   }
 
-  const siteName = pickLocale(settings, "site_name", locale) || "IPO SURE";
+  const siteName = pickLocale(settings, "site_name", locale) || "MoneyNaama";
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteName,
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3002",
     inLanguage: locale === "hi" ? "hi" : "en-IN",
   };
 

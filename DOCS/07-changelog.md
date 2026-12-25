@@ -62,6 +62,24 @@ Dates IST (Asia/Kolkata) me. "Verified" = khud check kiya (browser/screenshot/cu
   verified (PNG 200)
 - tsc --noEmit clean; /en, /en/gmp, /en/about, /en/calendar, /admin/login smoke 200 (Verified)
 
+## 2026-12-25 — MoneyNaama rebrand + GMP removal + fictional dummy data (IPOSURE only)
+
+- Rebrand: "IPO SURE" → "MoneyNaama" — en.json/hi.json (brand, footer, copyright, page
+  titles, SEO), settings seed (site_name/tagline/hero/seo/contact_email), admin emails
+  @iposure.com → @moneynaama.com, cookie `iposure_token` → `moneynaama_token` (re-login zaroori).
+  Lowercase `iposure` (DB name / folder / repo) jaan-boojh kar unchanged.
+- GMP removal: `gmp` DB table DROP + schema.sql se block hataya; IPO_SELECT se gmp join +
+  mapIpo gmp fields; /api/public/gmp + /api/admin/gmp route; /en/gmp + /en/gmp-guide pages;
+  hero "TOP GMP TODAY" → "TOP OPEN IPO"; stat "Highest GMP" → "Largest Issue"; GMP section
+  delete; learn.type ENUM('basics','gmp-guide') → ENUM('basics'); messages se saare gmp keys.
+  Subscription editing ke liye dedicated /admin/subscriptions page.
+- Fictional dummy data: seed.mjs me 16 fictional IPOs (koi real company nahi), registrars
+  fictional (Meridian/EquityLine/Corpus Registry), news/podcasts/faqs/glossary/learn GMP-free
+  fictional; seed dates ab run-day-relative offsets (`dstr(off)`) → open/upcoming/listed
+  sections hamesha aaj ke hisaab se sahi render hote hain.
+- Verified: `node --check` seed+setup OK; `tsc --noEmit` clean; DB 13 tables (gmp absent),
+  site_name=MoneyNaama, 6 open IPOs (2026-12-25 par). Smoke tests niche.
+
 ## Known deviations / notes
 
 - IPOSURE1 home GMP section me explainer box right column me hai (mock ke mutabiq), row order

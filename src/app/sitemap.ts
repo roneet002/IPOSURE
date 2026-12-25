@@ -6,7 +6,6 @@ const STATIC_PATHS = [
   "/open-ipos",
   "/upcoming-ipos",
   "/recently-listed",
-  "/gmp",
   "/allotment",
   "/calendar",
   "/performance",
@@ -15,7 +14,6 @@ const STATIC_PATHS = [
   "/faq",
   "/glossary",
   "/basics",
-  "/gmp-guide",
   "/about",
   "/contact",
   "/privacy",
@@ -25,7 +23,7 @@ const STATIC_PATHS = [
 const LOCALES = ["en", "hi"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3002";
 
   // dynamic routes — DB down par bhi sitemap nahi tootni chahiye
   let ipos: { slug: string }[] = [];
@@ -47,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push({
         url: `${base}/${locale}${path}`,
         lastModified: new Date(),
-        changeFrequency: path === "" || path === "/gmp" ? "daily" : "weekly",
+        changeFrequency: path === "" || path === "/open-ipos" ? "daily" : "weekly",
         priority: path === "" ? 1 : 0.8,
         alternates: {
           languages: { en: `${base}/en${path}`, hi: `${base}/hi${path}` },
@@ -77,9 +75,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
     for (const a of articles) {
-      const prefix = a.type === "gmp-guide" ? "gmp-guide" : "basics";
       entries.push({
-        url: `${base}/${locale}/${prefix}/${a.slug}`,
+        url: `${base}/${locale}/basics/${a.slug}`,
         lastModified: new Date(),
         changeFrequency: "monthly",
         priority: 0.6,
